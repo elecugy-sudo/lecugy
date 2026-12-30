@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fonte Lecugy</title>
+<meta name="claude:search" content="Page de présentation de la fonte à empattements Lecugy. On y essaie un texte dans dix styles, on voit les caractères et on télécharge les fichiers. Grandes lettres noires sur fond gris clair. Spécimen typographique, police, type specimen.">
+<meta name="description" content="Lecugy, une fonte à empattements libre et gratuite en dix styles, aux contreformes à angles droits.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eeefe9,#141513);--ink:light-dark(#141513,#eeefe9);--hot:light-dark(#d9260f,#ff6a4d);--on:light-dark(#fff,#141513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Lecugy,Georgia,serif;overflow-x:clip}
+header,section,footer{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-weight:400;font-size:clamp(88px,27vw,400px);line-height:.95;letter-spacing:-.03em;margin:0 0 .12em -.04em}
+h2{font-weight:500;font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 20px}
+p{max-width:62ch;margin:0 0 20px}header p{font-size:clamp(20px,2.4vw,28px);line-height:1.35;max-width:36ch}
+a{color:inherit}button,.b{display:inline-block;min-height:48px;padding:10px 22px;font:500 18px/1.5 Lecugy,Georgia,serif;background:var(--hot);color:var(--on);border:0;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.inv{background:var(--ink);color:var(--bg)}.inv :focus-visible{outline-color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-bottom:20px}
+select,textarea,input{font:inherit;color:inherit}select{min-height:44px;font-size:17px;padding:6px 10px;background:var(--ink);border:1px solid}
+input[type=range]{width:180px;height:44px;accent-color:var(--hot);vertical-align:middle}
+textarea{width:100%;background:none;border:0;border-bottom:1px solid;line-height:1.15;resize:vertical;field-sizing:content;min-height:3.6em;padding:0 0 12px;font-size:56px}
+#styles div{font-size:clamp(22px,4.2vw,50px);line-height:1.25;padding:8px 0}
+.g{font-size:clamp(28px,5vw,62px);line-height:1.25;overflow-wrap:anywhere;margin:0;max-width:none}
+footer{border-top:1px solid}#msg{margin:14px 0 0;min-height:1.5em}
+</style></head><body>
+<header><h1>Lecugy</h1><p>Une fonte à empattements aux contreformes à angles droits. Dix styles, libre et gratuite.</p>
+<a class="b" id="dl" href="Lecugy.zip" download>Télécharger la fonte</a><p id="msg" role="status"></p></header>
+<section class="inv"><h2>Essayer</h2><div class="ctl"><label>Style <select id="style"></select></label><label>Taille <input id="size" type="range" min="18" max="140" value="56"></label></div>
+<textarea id="txt" rows="3" aria-label="Votre texte" spellcheck="false">Faire exister les marques, pas juste les rendre visibles.</textarea></section>
+<section><h2>Dix styles</h2><div id="styles"></div></section>
+<section><h2>Caractères</h2><p class="g">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 àâäçéèêëîïôöùûüÿœæ ÀÉÈÇŒ «»!?&amp;@€$%()[]–—’…;:</p></section>
+<footer><h2>Licence et origine</h2><p>Lecugy est une version modifiée et renommée de <a href="https://github.com/productiontype/Newsreader">Newsreader</a>, de Production Type. Copyright 2020 The Newsreader Project Authors. Version modifiée pour Emmanuel Lecugy, 2026.</p><p>Elle est diffusée sous SIL Open Font License 1.1 : usage, modification et partage libres, y compris pour un projet commercial. La fonte ne peut pas être vendue seule. <a href="https://openfontlicense.org">Lire la licence</a></p></footer>
+<script>{
+const N=[['Light',300],['Regular',400],['Medium',500],['SemiBold',600],['Bold',700]],$=i=>document.getElementById(i);
+const S=[...N.map(([n,w])=>[n,w,'normal',n]),...N.map(([n,w])=>[n=='Regular'?'Italic':n+' Italic',w,'italic',n=='Regular'?'Italic':n+'Italic'])];
+const c=document.createElement('style');c.textContent=S.map(s=>`@font-face{font-family:Lecugy;font-weight:${s[1]};font-style:${s[2]};font-display:swap;src:url(woff2/Lecugy-${s[3]}.woff2) format("woff2")}`).join('');document.head.append(c);
+$('styles').innerHTML=S.map(s=>`<div style="font-weight:${s[1]};font-style:${s[2]}">Lecugy ${s[0]}</div>`).join('');
+$('style').innerHTML=S.map((s,i)=>`<option value="${i}"${i==1?' selected':''}>${s[0]}</option>`).join('');
+const d=()=>{const s=S[$('style').value],t=$('txt').style;t.fontWeight=s[1];t.fontStyle=s[2];t.fontSize=$('size').value+'px'};
+$('style').oninput=$('size').oninput=d;d();
+/* Sur un site classique, le lien ouvre Lecugy.zip. Dans un artifact, le zip est assemblé ici. */
+if(window.claude?.use){const b=$('dl'),m=$('msg');b.removeAttribute('href');b.hidden=true;b.style.display='none';
+claude.use('downloads').then(dl=>{if(!dl){m.textContent='Le téléchargement n’est pas disponible dans cette vue.';return}
+b.style.display='';b.hidden=false;b.setAttribute('role','button');b.tabIndex=0;
+const go=async()=>{m.textContent='Préparation…';try{
+if(!window.JSZip)await new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=y;s.onerror=n;document.head.append(s)});
+const z=new JSZip(),f=['OFL.txt','LISEZ-MOI.txt',...S.flatMap(s=>[`ttf/Lecugy-${s[3]}.ttf`,`woff2/Lecugy-${s[3]}.woff2`])];
+await Promise.all(f.map(async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);z.file('Lecugy/'+p,await r.arrayBuffer())}));
+await dl.save({filename:'Lecugy.zip',data:await z.generateAsync({type:'blob'})});m.textContent='Fichier enregistré.'}catch(e){m.textContent='Le téléchargement n’a pas abouti. Réessayez.'}};
+b.onclick=e=>{e.preventDefault();go()};b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}}})}
+}</script></body></html>
